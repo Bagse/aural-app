@@ -48,7 +48,7 @@ export interface Screen {
 
 export const SITE = {
   name: 'Aural',
-  url: 'https://aural.app',
+  url: 'https://aural-app-amber.vercel.app',
   /** Repositorio público de la web y de las Releases con el instalador. */
   repo: 'Bagse/aural-app',
   tagline: 'Descargador local de audio y vídeo para Windows.',
