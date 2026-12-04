@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
   "tag": "v1.0.0",
-  "published_at": "2026-11-15T21:06:29Z",
+  "published_at": "2026-12-04T15:19:20Z",
   "size": 80931182,
   "sha256": "2D29F43575569074C95DA6A1E8339CD38A5D6F1219C51BD937544B9E479D99C4",
   "file": "Aural-Setup-1.0.0.exe",
-  "url": "/downloads/Aural-Setup-1.0.0.exe",
-  "release_url": "https://github.com/Bagse/audal/releases/tag/v1.0.0"
+  "url": "https://github.com/Bagse/aural-app/releases/download/v1.0.0/Aural-Setup-1.0.0.exe",
+  "release_url": "https://github.com/Bagse/aural-app/releases/tag/v1.0.0"
 }

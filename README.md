@@ -125,7 +125,9 @@ Conecta `https://github.com/Bagse/aural-app` y usa:
 | Node | 22 o superior |
 | Install command | `pnpm install` |
 
-No hace falta ninguna variable de entorno ni descargar el instalador durante el build: la web
+El repo incluye `vercel.json` y `netlify.toml` con esa configuración, así que la detección
+automática no debería necesitar ajustes. No hace falta ninguna variable de entorno ni descargar el
+instalador durante el build: la web
 enlaza al asset de la última Release de GitHub. El HTML se prerenderiza en el build, así que el
 contenido y el SEO funcionan sin JavaScript.
 
@@ -142,6 +144,8 @@ definitivo.
 ```
 aural-web/
 ├── index.html                 Metadatos, JSON-LD y punto de montaje
+├── netlify.toml               Build y publish para Netlify
+├── vercel.json                Build y output para Vercel
 ├── public/
 │   ├── assets/                Marca, capturas, OG e iconos
 │   ├── downloads/             Instalador local (ignorado por Git; en producción va en Releases)
