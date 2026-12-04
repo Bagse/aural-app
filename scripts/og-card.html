@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Fraunces";
+        src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 400 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background: #f2ede3;
+        color: #16140f;
+        font-family: "Instrument Sans", sans-serif;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, rgba(22, 20, 15, 0.06) 1px, transparent 1px);
+        background-size: 72px 100%;
+        mask-image: linear-gradient(to bottom, black, transparent 90%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+      }
+
+      .wrap {
+        position: relative;
+        display: flex;
+        height: 100%;
+        padding: 54px 64px 48px;
+        gap: 30px;
+      }
+
+      .left {
+        display: flex;
+        width: 618px;
+        flex-direction: column;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Fraunces", serif;
+        font-size: 31px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .eyebrow {
+        margin-top: 58px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #635b4e;
+      }
+
+      h1 {
+        margin: 16px 0 0;
+        font-family: "Fraunces", serif;
+        font-size: 68px;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+      }
+
+      h1 em {
+        color: #b0472a;
+        font-style: italic;
+      }
+
+      p {
+        margin: 20px 0 0;
+        max-width: 520px;
+        font-size: 19px;
+        line-height: 1.45;
+        color: #635b4e;
+      }
+
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+        border-top: 1px solid #d8cdbb;
+        padding-top: 16px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #635b4e;
+      }
+
+      .right {
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .circle {
+        position: absolute;
+        top: -52px;
+        right: -78px;
+        width: 310px;
+        height: 310px;
+        border: 1px solid rgba(176, 71, 42, 0.35);
+        border-radius: 50%;
+      }
+
+      .shot {
+        position: relative;
+        width: 530px;
+        overflow: hidden;
+        transform: rotate(-1.4deg);
+        border: 1px solid #16140f;
+        border-radius: 6px;
+        background: #0b0b12;
+        box-shadow: 14px 14px 0 rgba(22, 20, 15, 0.12);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="grain"></div>
+
+    <div class="wrap">
+      <div class="left">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2.5" y="11" width="3.6" height="10" rx="1.8" fill="#16140f" />
+            <rect x="9.2" y="4.5" width="3.6" height="23" rx="1.8" fill="#b0472a" />
+            <rect x="15.9" y="8.5" width="3.6" height="15" rx="1.8" fill="#16140f" />
+            <rect x="22.6" y="13" width="3.6" height="6" rx="1.8" fill="#16140f" />
+          </svg>
+          Aural
+        </div>
+
+        <div class="eyebrow">Descargador local · Windows</div>
+
+        <h1>Tu música,<br /><em>en tu disco.</em></h1>
+
+        <p>
+          Audio y vídeo hasta 4K desde más de 1000 sitios. Sin cuentas, sin anuncios y sin subir
+          nada a ningún servidor.
+        </p>
+
+        <div class="bottom">
+          <span>aural.app</span>
+          <span>Windows 10/11 · v1.0.0</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="circle"></div>
+        <div class="shot">
+          <img src="../public/assets/screens/history.webp" alt="" />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

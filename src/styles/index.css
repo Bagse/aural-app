@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+
+  --color-paper: #f2ede3;
+  --color-paper-2: #faf7f0;
+  --color-ink: #16140f;
+  --color-ink-2: #241f17;
+  --color-muted: #635b4e;
+  --color-line: #d8cdbb;
+  --color-line-2: #c3b49d;
+  --color-terra: #b0472a;
+  --color-terra-2: #8c351d;
+  --color-terra-light: #dc7a5e;
+  --color-moss: #3f5347;
+  --color-sand: #e8d9c0;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-terra) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terra);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-160%);
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper-2);
+    padding: 0.6rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    transition: transform 0.18s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .noscript-note {
+    max-width: 42rem;
+    margin: 2rem auto;
+    border: 1px solid var(--color-line-2);
+    background: var(--color-paper-2);
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10;
+  }
+
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[5px] border text-[15px] font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply border-ink bg-ink px-5 py-3 text-paper hover:border-terra hover:bg-terra;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+
+  .btn-ghost {
+    @apply border-line-2 bg-transparent px-5 py-3 text-ink hover:border-ink hover:bg-paper-2;
+  }
+
+  .frame {
+    @apply overflow-hidden rounded-[6px] border border-ink/85 bg-[#0b0b12] shadow-[10px_10px_0_0_rgba(22,20,15,0.10)];
+  }
+
+  .frame-sm {
+    @apply overflow-hidden rounded-[4px] border border-ink/80 bg-[#0b0b12] shadow-[6px_6px_0_0_rgba(22,20,15,0.10)];
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.25s ease;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ hero */
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(22, 20, 15, 0.055) 1px, transparent 1px);
+  background-size: 88px 100%;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js .hero-in {
+  opacity: 0;
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --------------------------------------------------------------- reveal */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* -------------------------------------------------------------- marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ faq */
+.faq summary {
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  transition: transform 0.25s ease;
+}
+
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq[open] .faq-plus {
+  border-color: var(--color-terra);
+  color: var(--color-terra);
+}
+
+.faq[open] .faq-body {
+  animation: faq-in 0.28s ease both;
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------- menú */
+.menu-panel {
+  animation: menu-in 0.18s ease both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------- galería */
+.gallery-img {
+  animation: gallery-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gallery-in {
+  from {
+    opacity: 0.35;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------- dialog */
+dialog {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(22, 20, 15, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+/* ------------------------------------------------------------- progress */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: var(--color-terra);
+}
+
+/* ---------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .js [data-reveal],
+  .js .hero-in {
+    opacity: 1;
+    transform: none;
+  }
+}
